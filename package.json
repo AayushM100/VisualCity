@@ -1,0 +1,14 @@
+{
+  "name": "visualcity",
+  "private": true,
+  "version": "0.1.0",
+  
+  "scripts": {
+    "typecheck:client": "cd client && npx tsc --noEmit",
+    "typecheck:server": "cd server && npx tsc --noEmit",
+    "typecheck": "npm run typecheck:client && npm run typecheck:server",
+    "lint": "npm run lint --prefix client",
+    "build": "npm run build --prefix client",
+    "check": "npm run typecheck && npm run lint && npm run build"
+  }
+}

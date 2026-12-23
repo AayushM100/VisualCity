@@ -1,0 +1,33 @@
+:root {
+  --canvas: #FAF8F5;
+  --grid: #E7E5E4;
+  --paper: #FFFFFF;
+  --line: #D6D3D1;
+  --ink: #1C1917;
+  --ink-2: #57534E;
+  --ghost: #78716C;
+  --cobalt: #2563EB;
+  --cobalt-fill: #DBEAFE;
+  --vermilion: #DC2626;
+  --vermilion-fill: #FEE2E2;
+  --amber: #D97706;
+  --amber-fill: #FEF3C7;
+  --emerald: #059669;
+  --emerald-fill: #D1FAE5;
+}
+
+body {
+  background-color: var(--canvas);
+  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+}
