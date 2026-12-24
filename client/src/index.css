@@ -1,33 +1,234 @@
+@import "tailwindcss";
+
+/* Visualcity design tokens — DESIGN.md v3.0 (Illustrative / anime gaming).
+   Deep night-stage board with crisp illustrative vector accents.
+   No muddy shadows, no gradients, no neon glows.
+   One orchestrated motion sequence per page; all else clean. */
+
+@theme {
+  --color-canvas: #1A1625;
+  --color-grid: #2D283E;
+  --color-paper: #201D2E;
+  --color-line: #4D4665;
+  --color-ink: #E4E0EE;
+  --color-ink-2: #A099B6;
+  --color-ghost: #6C6584;
+  --color-accent: #9D7BFF;
+  --color-accent-fill: #3A316E;
+  --color-danger: #FF5470;
+  --color-danger-fill: #662D2D;
+  --color-ok: #4ADE80;
+  --color-ok-fill: #1F4A2C;
+  --color-warn: #FFC24B;
+  --color-warn-fill: #594517;
+  --color-emerald: #38E160;
+  --color-emerald-fill: #1F4A2C;
+  --color-purple: #6C5CE7;
+  --color-purple-fill: #3A316E;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
 :root {
-  --canvas: #FAF8F5;
-  --grid: #E7E5E4;
-  --paper: #FFFFFF;
-  --line: #D6D3D1;
-  --ink: #1C1917;
-  --ink-2: #57534E;
-  --ghost: #78716C;
-  --cobalt: #2563EB;
-  --cobalt-fill: #DBEAFE;
-  --vermilion: #DC2626;
-  --vermilion-fill: #FEE2E2;
-  --amber: #D97706;
-  --amber-fill: #FEF3C7;
-  --emerald: #059669;
-  --emerald-fill: #D1FAE5;
+  --ease: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
-  background-color: var(--canvas);
-  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
-  background-size: 20px 20px;
-  color: var(--ink);
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  margin: 0;
+  background-color: var(--color-canvas);
+  background-image: radial-gradient(var(--color-grid) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+/* monospace with tabular numerals */
+.font-mono,
+code,
+pre,
+.tabular-nums {
+  font-family: var(--font-mono);
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-code {
-  font-family: 'JetBrains Mono', monospace;
+/* ---- Tactile surfaces (flat 1.5px borders, no drop shadows). ---- */
+
+/* Base card: resting paper tile. */
+.card {
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-line);
+  border-radius: 12px;
+}
+
+/* Interactive buttons: solid base + hard-offset shadow. */
+/* No blurred or spread shadows; just the 3px 3px 0 "press" offset. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  border: 1.5px solid var(--color-ink);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  padding: 8px 14px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--color-ink);
+  transition: transform 120ms var(--ease), box-shadow 120ms var(--ease),
+    background-color 120ms var(--ease);
+}
+
+/* Press state: shadow slides inward 1px. */
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+
+.btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--color-ink);
+}
+
+/* Primary actions: ink fill on hover. */
+.btn-primary {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.btn-primary:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  box-shadow: 4px 4px 0 var(--color-accent);
+}
+
+/* Compact transport buttons (60px controller bar). */
+.btn-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1.5px solid var(--color-ink);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--color-ink);
+  transition: transform 120ms var(--ease), box-shadow 120ms var(--ease);
+}
+
+.btn-key:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+
+.btn-key:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--color-ink);
+}
+
+/* Zone/tile cards: hover lifts with the offset shadow. */
+.tile {
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-ink);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 120ms var(--ease), box-shadow 120ms var(--ease);
+}
+
+.tile:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+
+.tile:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--color-ink);
+}
+
+/* ---- Pills & chips ---- */
+
+/* Small status pill: 1.5px line border. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid var(--color-line);
+  border-radius: 9999px;
+  padding: 2px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-ink-2);
+  background: var(--color-paper);
+  white-space: nowrap;
+}
+
+/* Tabular-nums inside pills. */
+.pill .tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Status chips (higher emphasis than pills). */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid var(--color-line);
+  border-radius: 9999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-ink-2);
+  background: var(--color-paper);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 120ms var(--ease), color 120ms var(--ease),
+    background-color 120ms var(--ease);
+}
+
+.chip:hover {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--color-accent-fill);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* ---- Ghost history (erase-and-rewrite) ---- */
+
+/* Struck-through ghost value. */
+.ghost-value {
+  color: var(--color-ghost);
+  text-decoration: line-through;
+  font-size: 12px;
+}
+
+/* ---- Focus ring ---- */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

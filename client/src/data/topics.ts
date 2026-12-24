@@ -18,7 +18,7 @@ export const TOPICS: readonly Topic[] = [
   { slug: 'binary-search', name: 'Binary Search', sortOrder: 4, isCurrentFocus: false },
   { slug: 'strings', name: 'Strings (Basic and Medium)', sortOrder: 5, isCurrentFocus: false },
   { slug: 'recursion', name: 'Recursion', sortOrder: 6, isCurrentFocus: false },
-  { slug: 'linked-list', name: 'Linked-List', sortOrder: 7, isCurrentFocus: false },
+  { slug: 'linked-list', name: 'Linked List', sortOrder: 7, isCurrentFocus: false },
   { slug: 'bit-manipulation', name: 'Bit Manipulation', sortOrder: 8, isCurrentFocus: false },
   { slug: 'greedy', name: 'Greedy Algorithms', sortOrder: 9, isCurrentFocus: false },
   { slug: 'sliding-window-two-pointer', name: 'Sliding Window / 2 Pointer', sortOrder: 10, isCurrentFocus: false },

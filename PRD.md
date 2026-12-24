@@ -22,7 +22,7 @@
 4. Binary Search
 5. Strings (Basic and Medium)
 6. Recursion
-7. Linked-List
+7. Linked List
 8. Bit Manipulation
 9. Greedy Algorithms
 10. Sliding Window / 2 Pointer

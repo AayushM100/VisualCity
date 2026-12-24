@@ -64,7 +64,7 @@ INSERT INTO topics (slug, name, sort_order, is_current_focus) VALUES
   ('binary-search', 'Binary Search', 4, FALSE),
   ('strings', 'Strings (Basic and Medium)', 5, FALSE),
   ('recursion', 'Recursion', 6, FALSE),
-  ('linked-list', 'Linked-List', 7, FALSE),
+  ('linked-list', 'Linked List', 7, FALSE),
   ('bit-manipulation', 'Bit Manipulation', 8, FALSE),
   ('greedy', 'Greedy Algorithms', 9, FALSE),
   ('sliding-window-two-pointer', 'Sliding Window / 2 Pointer', 10, FALSE),

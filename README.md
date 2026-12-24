@@ -72,7 +72,7 @@ A split-pane workspace with a synced code editor on the left and five structured
 - Binary Search
 - Strings (Basic and Medium)
 - Recursion
-- Linked-List
+- Linked List
 - Bit Manipulation
 - Greedy Algorithms
 - Sliding Window / 2 Pointer
